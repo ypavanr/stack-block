@@ -40,12 +40,3 @@ func CloseDB() {
 	}
 }
 
-
-func GetServerTime() (string, error) {
-	var serverTime string
-	err := DB.QueryRow("SELECT NOW()").Scan(&serverTime)
-	if err != nil {
-		return "", fmt.Errorf("error querying server time: %v", err)
-	}
-	return serverTime, nil
-}
