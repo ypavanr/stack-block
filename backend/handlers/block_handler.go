@@ -3,7 +3,7 @@ package handlers
 import (
 	"encoding/json"
 	"net/http"
-
+    "strings"
 	"github.com/google/uuid"
 	"github.com/ypavanr/stack-block/backend/models"
 	"github.com/ypavanr/stack-block/backend/services"
@@ -46,9 +46,14 @@ func (h *BlockHandler) CreateBlock(w http.ResponseWriter, r *http.Request) {
 
 func (h *BlockHandler) SearchBlocks(w http.ResponseWriter, r *http.Request) {
 	keyword := r.URL.Query().Get("keyword")
-	tag := r.URL.Query().Get("tag")
+	tagsParam := r.URL.Query().Get("tags") // e.g. "javascript,frontend"
 
-	blocks, err := h.Service.SearchBlocks(keyword, tag)
+	var tags []string
+	if tagsParam != "" {
+		tags = strings.Split(tagsParam, ",") // ["javascript", "frontend"]
+	}
+
+	blocks, err := h.Service.SearchBlocks(keyword, tags) // ✅ now passing []string
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
